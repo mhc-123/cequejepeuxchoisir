@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Déclic Conscient — Exercice</title>
+
+  <style>
+    :root{
+      --vert:#A8C1A1;
+      --bleu-clair:#B8CBD0;
+      --bleu-nuit:#344D59;
+      --beige:#FFFAF3;
+      --azur:#9BB0B8;
+      --terra:#D49A89;
+      --marron:#815133;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--bleu-nuit);
+      background: linear-gradient(180deg, var(--beige), #ffffff);
+      line-height: 1.4;
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .topbar{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand{
+      font-weight: 800;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    .chip{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(184,203,208,0.45);
+      border: 1px solid rgba(155,176,184,0.6);
+      white-space: nowrap;
+    }
+
+    .card{
+      background: #fff;
+      border: 1px solid rgba(155,176,184,0.55);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(52,77,89,0.07);
+    }
+
+    h1{
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.2px;
+    }
+    .sub{
+      margin: 8px 0 0;
+      color: rgba(52,77,89,0.78);
+      font-size: 13px;
+      max-width: 70ch;
+    }
+
+    .bar{
+      height: 10px;
+      border-radius: 999px;
+      margin: 14px 0;
+      background: linear-gradient(90deg,
+        rgba(168,193,161,0.95),
+        rgba(184,203,208,0.85),
+        rgba(212,154,137,0.75)
+      );
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin: 10px 0 0;
+      align-items:center;
+    }
+
+    button{
+      border: 1px solid rgba(155,176,184,0.7);
+      background: #fff;
+      color: var(--bleu-nuit);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.primary{
+      background: rgba(168,193,161,0.30);
+      border-color: rgba(168,193,161,0.85);
+    }
+    button.danger{
+      background: rgba(212,154,137,0.18);
+      border-color: rgba(212,154,137,0.65);
+    }
+    .hint{
+      font-size: 12px;
+      color: rgba(52,77,89,0.70);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .box{
+      border-radius: 16px;
+      border: 1px solid rgba(155,176,184,0.6);
+      overflow: hidden;
+      background: var(--beige);
+    }
+
+    .boxhead{
+      padding: 12px 12px 10px;
+      background: rgba(184,203,208,0.35);
+      border-bottom: 1px solid rgba(155,176,184,0.55);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 10px;
+    }
+
+    .boxtitle{
+      margin:0;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .tag{
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(155,176,184,0.65);
+      background: rgba(255,250,243,0.85);
+      color: rgba(52,77,89,0.85);
+      white-space: nowrap;
+    }
+
+    .boxbody{
+      padding: 12px;
+    }
+
+    textarea{
+      width:100%;
+      min-height: 320px;
+      resize: vertical;
+      border-radius: 14px;
+      border: 1px solid rgba(155,176,184,0.75);
+      padding: 12px;
+      outline: none;
+      font-size: 14px;
+      line-height: 1.45;
+      background: #fff;
+      color: var(--bleu-nuit);
+    }
+    textarea:focus{
+      border-color: rgba(168,193,161,0.95);
+      box-shadow: 0 0 0 4px rgba(168,193,161,0.22);
+    }
+
+    .example{
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: rgba(52,77,89,0.72);
+    }
+
+    .footer{
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(212,154,137,0.10);
+      border: 1px solid rgba(212,154,137,0.35);
+      font-size: 12.5px;
+      color: rgba(52,77,89,0.85);
+    }
+
+    @media (max-width: 820px){
+      .grid{ grid-template-columns: 1fr; }
+      textarea{ min-height: 240px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">Déclic Conscient</div>
+      <div class="chip">Exercice en ligne — écriture directe</div>
+    </div>
+
+    <div class="card">
+      <h1>Ce que je peux choisir / Ce que je subis encore</h1>
+      <p class="sub">
+        Tu peux écrire directement ici. Rien n’est évalué, rien n’est à “réussir”.
+        L’objectif est juste de rendre visible ce qui est flou.
+      </p>
+
+      <div class="bar" aria-hidden="true"></div>
+
+      <div class="actions">
+        <button class="primary" id="saveBtn">Sauvegarder (fichier)</button>
+        <button id="copyBtn">Copier tout</button>
+        <button class="danger" id="clearBtn">Effacer</button>
+        <span class="hint">📌 Tes textes se sauvegardent aussi automatiquement sur cet appareil.</span>
+      </div>
+
+      <div class="grid">
+        <div class="box">
+          <div class="boxhead">
+            <h2 class="boxtitle">Aujourd’hui, je peux choisir :</h2>
+            <div class="tag">même un peu</div>
+          </div>
+          <div class="boxbody">
+            <textarea id="choose" placeholder="- …&#10;- …&#10;- …"></textarea>
+            <div class="example">Exemples : une réponse, une limite, une priorité, une façon de me parler.</div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="boxhead">
+            <h2 class="boxtitle">Aujourd’hui, je subis encore :</h2>
+            <div class="tag">sans jugement</div>
+          </div>
+          <div class="boxbody">
+            <textarea id="endure" placeholder="- …&#10;- …&#10;- …"></textarea>
+            <div class="example">Exemples : une contrainte, une attente, un rythme imposé, un flou.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        Astuce simple : si tu écris en points (“- …”), tu relis plus facilement plus tard.
+        Et si tu ne veux rien écrire aujourd’hui, tu peux juste laisser la page ouverte quelques secondes : parfois, ça suffit à clarifier.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Auto-sauvegarde locale (sur l'appareil de la personne) ---
+    const KEY = "dc_exercice_choix_v1";
+    const choose = document.getElementById("choose");
+    const endure = document.getElementById("endure");
+
+    function load(){
+      try{
+        const data = JSON.parse(localStorage.getItem(KEY) || "{}");
+        choose.value = data.choose || "";
+        endure.value = data.endure || "";
+      }catch(e){}
+    }
+    function persist(){
+      const data = { choose: choose.value, endure: endure.value, ts: Date.now() };
+      try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){}
+    }
+    choose.addEventListener("input", persist);
+    endure.addEventListener("input", persist);
+    load();
+
+    // --- Export en fichier .txt ---
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const content =
+`Déclic Conscient — Exercice : Ce que je peux choisir / Ce que je subis encore
+Date : ${new Date().toLocaleString("fr-FR")}
+
+AUJOURD'HUI, JE PEUX CHOISIR :
+${choose.value.trim() || "(vide)"}
+
+AUJOURD'HUI, JE SUBIS ENCORE :
+${endure.value.trim() || "(vide)"}
+`;
+      const blob = new Blob([content], {type: "text/plain;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "declic-conscient-exercice-choix.txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // --- Copier tout ---
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const content =
+`AUJOURD'HUI, JE PEUX CHOISIR :
+${choose.value}
+
+AUJOURD'HUI, JE SUBIS ENCORE :
+${endure.value}
+`;
+      try{
+        await navigator.clipboard.writeText(content);
+        alert("Copié ✅");
+      }catch(e){
+        alert("Copie impossible sur ce navigateur. Tu peux sélectionner le texte et faire Ctrl+C.");
+      }
+    });
+
+    // --- Effacer + vider la sauvegarde ---
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      const ok = confirm("Effacer le contenu des deux zones ? (Cela supprime aussi la sauvegarde automatique sur cet appareil.)");
+      if(!ok) return;
+      choose.value = "";
+      endure.value = "";
+      try{ localStorage.removeItem(KEY); }catch(e){}
+    });
+  </script>
+</body>
+</html>
